@@ -1,0 +1,164 @@
+:root {
+  color: #1c2430;
+  background: #f4f6f8;
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #12352c;
+  color: #f7f4ee;
+}
+
+header a {
+  color: #f7f4ee;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.banner {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: #fff4d6;
+  border: 1px solid #e2c56a;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+label,
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+label {
+  display: block;
+  margin: 10px 0;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px;
+}
+
+button {
+  padding: 8px 12px;
+  background: #12352c;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9aa3ad;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #4d5966;
+}
+
+.message {
+  color: #8a1f1f;
+}
+
+.ok {
+  color: #145c3a;
+}
+
+.muted {
+  color: #5c6770;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 6px 4px;
+  border-bottom: 1px solid #e6ebf0;
+  vertical-align: top;
+}
+
+img.preview {
+  max-width: 100%;
+  background: #eef2f5;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.counts div {
+  min-width: 120px;
+  padding: 8px 10px;
+  background: #f7f4ee;
+  border-radius: 6px;
+}
+
+.counts strong {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.copilot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px solid #d9dee5;
+}
+
+video {
+  width: 100%;
+  max-width: 420px;
+  background: #111;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

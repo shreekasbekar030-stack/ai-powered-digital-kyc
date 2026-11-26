@@ -1,0 +1,117 @@
+{
+  "route": "review",
+  "reason_codes": [
+    "name_below_floor"
+  ],
+  "confirmed": {
+    "full_name": "Asha R Iyer",
+    "date_of_birth": "1994-03-02",
+    "gender": "female",
+    "pan": "AAAAA9999A",
+    "ovd_type": "passport",
+    "ovd_number": "Z1234567",
+    "address": "12 Sample Street, Pune, Maharashtra 411001"
+  },
+  "extractions": {
+    "pan": {
+      "schema_version": "extraction.v1",
+      "document_type": "pan",
+      "type_confidence": "high",
+      "fields": {
+        "full_name": {
+          "value": "Asha R Iyer",
+          "confidence": "high"
+        },
+        "fathers_name": {
+          "value": "",
+          "confidence": "low"
+        },
+        "date_of_birth": {
+          "value": "1994-03-02",
+          "confidence": "high"
+        },
+        "year_of_birth": {
+          "value": "",
+          "confidence": "low"
+        },
+        "gender": {
+          "value": "",
+          "confidence": "low"
+        },
+        "document_number": {
+          "value": "AAAAA9999A",
+          "confidence": "high"
+        },
+        "address": {
+          "value": "",
+          "confidence": "low"
+        },
+        "expiry_date": {
+          "value": "",
+          "confidence": "low"
+        },
+        "nationality": {
+          "value": "",
+          "confidence": "low"
+        }
+      },
+      "portrait_bbox": null,
+      "unreadable": false
+    },
+    "passport": {
+      "schema_version": "extraction.v1",
+      "document_type": "passport",
+      "type_confidence": "high",
+      "fields": {
+        "full_name": {
+          "value": "Rahul S Menon",
+          "confidence": "high"
+        },
+        "fathers_name": {
+          "value": "",
+          "confidence": "low"
+        },
+        "date_of_birth": {
+          "value": "1994-03-02",
+          "confidence": "high"
+        },
+        "year_of_birth": {
+          "value": "",
+          "confidence": "low"
+        },
+        "gender": {
+          "value": "",
+          "confidence": "low"
+        },
+        "document_number": {
+          "value": "Z1234567",
+          "confidence": "high"
+        },
+        "address": {
+          "value": "12 Sample Street, Pune, Maharashtra 411001",
+          "confidence": "high"
+        },
+        "expiry_date": {
+          "value": "2099-01-01",
+          "confidence": "high"
+        },
+        "nationality": {
+          "value": "",
+          "confidence": "low"
+        }
+      },
+      "portrait_bbox": {
+        "x": 0.2,
+        "y": 0.15,
+        "w": 0.3,
+        "h": 0.4
+      },
+      "unreadable": false
+    }
+  },
+  "biometrics": {
+    "face_score": 0.9,
+    "liveness": "pass",
+    "liveness_reason": "pose_moved"
+  }
+}

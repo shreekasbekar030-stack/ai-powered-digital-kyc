@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review sample cases</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <strong>Sample KYC</strong>
+    <a href="./">Applicant</a>
+  </header>
+  <main>
+    <p class="banner">This is sample KYC. It does not open a bank account.</p>
+    <p class="muted">There is no control that changes a score.</p>
+    <p id="message" class="message"></p>
+    <section id="key" class="panel">
+      <h1>Review sample cases</h1>
+      <label>Reviewer key <input id="reviewer-key" type="password" autocomplete="current-password"></label>
+      <button id="use-key" type="button">Use this key</button>
+    </section>
+    <section id="desk" hidden>
+      <section class="panel">
+        <h2>Counts</h2>
+        <div id="counts" class="counts"></div>
+        <p id="count-notes" class="muted"></p>
+      </section>
+      <section class="panel">
+        <h2>Queue</h2>
+        <div id="queue"></div>
+        <label>Open a case
+          <select id="case-select"></select>
+        </label>
+        <button id="open-case" type="button">Open case</button>
+      </section>
+      <section id="case" hidden>
+        <h2 id="case-title"></h2>
+        <div class="grid">
+          <section>
+            <h3>Images</h3>
+            <div id="images"></div>
+          </section>
+          <section>
+            <h3>Confirmed fields</h3>
+            <div id="confirmed"></div>
+            <h3>Original extraction</h3>
+            <div id="extraction"></div>
+          </section>
+          <section>
+            <h3>Reasons</h3>
+            <div id="reasons"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <label>Note <textarea id="note"></textarea></label>
+          <fieldset>
+            <legend>Documents to replace</legend>
+            <label><input type="checkbox" value="pan"> PAN</label>
+            <label><input type="checkbox" value="ovd"> Identity document</label>
+            <label><input type="checkbox" value="selfie"> Straight selfie</label>
+            <label><input type="checkbox" value="liveness_secondary"> Turned frame</label>
+          </fieldset>
+          <div class="actions">
+            <button id="approve" type="button">Approve</button>
+            <button id="recapture" class="secondary" type="button">Request recapture</button>
+            <button id="decline" class="secondary" type="button">Decline</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h3>Timeline</h3>
+          <div id="timeline"></div>
+        </section>
+        <section class="panel copilot">
+          <h3>Policy copilot</h3>
+          <p class="muted">Answers come from the project notes. This box cannot approve, decline, or recapture.</p>
+          <label>Question <input id="question" type="text"></label>
+          <button id="ask" type="button">Ask</button>
+          <p id="answer"></p>
+          <div id="citations"></div>
+        </section>
+        <button id="delete" class="secondary" type="button">Delete this sample case</button>
+      </section>
+    </section>
+  </main>
+  <script src="api.js"></script>
+  <script src="reviewer.js"></script>
+</body>
+</html>

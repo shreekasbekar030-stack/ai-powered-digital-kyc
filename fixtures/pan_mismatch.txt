@@ -1,0 +1,2 @@
+# Fictional sample PANs that the stub reports as a mismatch.
+ABCDE1234F

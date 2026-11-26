@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample KYC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <strong>Sample KYC</strong>
+    <a href="reviewer.html">Reviewer</a>
+  </header>
+  <main>
+    <p class="banner">This is sample KYC. It does not open a bank account.</p>
+    <p id="message" class="message"></p>
+    <section id="start" class="panel" hidden>
+      <h1>Open a savings account</h1>
+      <p>Start a sample application. The access token stays in this browser session.</p>
+      <button id="create" type="button">Open a savings account</button>
+    </section>
+    <section id="case" hidden>
+      <h1 id="reference"></h1>
+      <p id="status"></p>
+      <section id="consent" class="panel" hidden>
+        <h2>Consent to sample identity checks</h2>
+        <p>This demonstration collects a PAN image and one identity document so you can try a digital KYC journey.</p>
+        <ul>
+          <li>Purpose: identity verification for a sample savings-account application.</li>
+          <li>Data: the images you upload, and the time of this consent.</li>
+          <li>Review: a person may look at this sample case.</li>
+          <li>Retention: the demo keeps the case until it is deleted.</li>
+        </ul>
+        <label><input id="accepted" type="checkbox"> I accept this consent notice</label>
+        <button id="continue" type="button" disabled>Continue</button>
+      </section>
+      <section id="collect" hidden>
+        <section class="panel">
+          <h2>Documents</h2>
+          <p id="reading" class="muted"></p>
+          <p id="recapture" class="message"></p>
+          <label>PAN card <input id="pan-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button id="store-pan" type="button">Store PAN</button>
+          <label>Identity document
+            <select id="ovd-type">
+              <option value="passport">Passport</option>
+              <option value="driving_licence">Driving licence</option>
+              <option value="voter_id">Voter ID</option>
+              <option value="aadhaar">Aadhaar</option>
+            </select>
+          </label>
+          <label>Identity document image <input id="ovd-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button id="store-ovd" type="button">Store identity document</button>
+          <h3>Stored documents</h3>
+          <div id="files"></div>
+          <h3>Read fields</h3>
+          <div id="parsed"></div>
+        </section>
+        <section id="confirm" class="panel" hidden>
+          <h2>Confirm the fields</h2>
+          <form id="profile">
+            <label>Full name <input id="full_name" name="full_name" type="text" required></label>
+            <label>Date of birth (YYYY-MM-DD) <input id="date_of_birth" name="date_of_birth" type="text" required></label>
+            <label>Gender <input id="gender" name="gender" type="text"></label>
+            <label>PAN <input id="pan" name="pan" type="text" required></label>
+            <label>Identity document type
+              <select id="ovd_type" name="ovd_type">
+                <option value="passport">Passport</option>
+                <option value="driving_licence">Driving licence</option>
+                <option value="voter_id">Voter ID</option>
+                <option value="aadhaar">Aadhaar</option>
+              </select>
+            </label>
+            <label>Identity document number <input id="ovd_number" name="ovd_number" type="text" required></label>
+            <label>Address <textarea id="address" name="address"></textarea></label>
+            <button type="submit">Save these fields</button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Liveness</h2>
+          <p class="muted">This is a demo liveness check, not a certified biometric product.</p>
+          <video id="camera" autoplay playsinline muted></video>
+          <div class="actions">
+            <button id="capture-straight" type="button">Store straight selfie</button>
+          </div>
+          <p>Turn slightly to your left.</p>
+          <div class="actions">
+            <button id="capture-turn" type="button">Store the turn</button>
+          </div>
+          <h3>Or choose image files</h3>
+          <label>Straight selfie file <input id="selfie-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button id="store-selfie" type="button">Store selfie file</button>
+          <label>Turned frame file <input id="turn-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button id="store-turn" type="button">Store turned frame file</button>
+        </section>
+        <button id="submit" type="button" disabled>Submit for verification</button>
+      </section>
+      <section id="locked" class="panel" hidden>
+        <p>Documents stay locked once the case has been submitted.</p>
+        <div id="locked-files"></div>
+      </section>
+    </section>
+  </main>
+  <script src="api.js"></script>
+  <script src="applicant.js"></script>
+</body>
+</html>
