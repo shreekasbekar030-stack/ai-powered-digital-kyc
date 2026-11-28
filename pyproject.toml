@@ -1,0 +1,18 @@
+[project]
+name = "digital-kyc"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn==0.54.0",
+    "pydantic-settings==2.16.3",
+    "httpx==0.28.1",
+    "psycopg[binary]==3.3.9",
+    "python-multipart==0.0.34",
+    "opencv-python-headless==5.1.0.95",
+    "Pillow==13.0.0",
+    "rapidfuzz==3.14.6",
+]
+
+[tool.vercel]
+entrypoint = "app.main:app"
