@@ -1,0 +1,7 @@
+tests
+ui
+eval
+*.md
+.venv
+.local-data
+.pytest_cache
