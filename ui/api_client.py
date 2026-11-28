@@ -1,11 +1,25 @@
 """Server-side client for the applicant page. The browser does not hold the service key."""
 
 import os
+from pathlib import Path
 from typing import Any
 
 import httpx
 
-API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000")
+PUBLIC_API_BASE_URL = "https://ai-powered-digital-kyc-production.up.railway.app"
+
+
+def default_api_base() -> str:
+    """Use API_BASE_URL when it is set. Community Cloud has no local API."""
+    configured = os.environ.get("API_BASE_URL", "").strip()
+    if configured:
+        return configured
+    if Path("/mount/src").is_dir():
+        return PUBLIC_API_BASE_URL
+    return "http://127.0.0.1:8000"
+
+
+API_BASE_URL = default_api_base()
 
 
 class ApiError(Exception):
