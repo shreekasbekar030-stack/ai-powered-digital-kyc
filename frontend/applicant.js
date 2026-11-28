@@ -331,7 +331,7 @@ async function startCamera() {
   }
   try {
     video.srcObject = await navigator.mediaDevices.getUserMedia({
-      video: { width: { ideal: 1280 }, height: { ideal: 720 } },
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
     });
   } catch (_error) {
     video.replaceWith(el("p", "The camera is unavailable. Use the image files below.", "muted"));
